@@ -1,0 +1,10 @@
+Package: coffre-mdp
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Issa Yangue
+Installed-Size: @SIZE@
+Description: Générateur de mots de passe et coffre-fort local chiffré
+ Génère des mots de passe robustes, les copie (presse-papiers vidé après 30 s)
+ et les stocke dans un coffre chiffré AES-256-GCM protégé par un mot de passe maître.

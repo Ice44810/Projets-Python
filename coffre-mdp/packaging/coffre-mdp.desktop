@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Coffre MDP
+GenericName=Générateur et coffre-fort de mots de passe
+Comment=Générer des mots de passe et les stocker chiffrés en local
+Exec=coffre-mdp
+Icon=coffre-mdp
+Terminal=false
+Categories=Utility;Security;
+Keywords=mot de passe;password;coffre;vault;

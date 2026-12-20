@@ -1,0 +1,34 @@
+name: Coffre MDP - installateurs
+on:
+  push:
+    tags: ["coffre-mdp-v*"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: coffre-mdp
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: choco install innosetup -y --no-progress
+      - run: packaging\build_windows.bat
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with: { name: CoffreMDP-Setup-windows, path: coffre-mdp/dist/windows/*.exe }
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk
+      - run: pip install pyinstaller cryptography
+      - run: ./packaging/build_linux.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: coffre-mdp-linux, path: coffre-mdp/dist/linux/* }
